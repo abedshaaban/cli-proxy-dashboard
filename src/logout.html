@@ -1,0 +1,48 @@
+<style id="cpamc-logout-style">
+.cp-confirm-overlay{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:16px;background:#0000008c;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:cpFade .15s ease-out}
+.cp-confirm{width:min(400px,100%);background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-color);border-radius:16px;padding:22px;box-shadow:0 24px 64px #00000059;animation:cpPop .18s ease-out}
+.cp-confirm h2{margin:0 0 8px;font-size:17px;font-weight:700}
+.cp-confirm p{margin:0 0 20px;font-size:14px;line-height:1.5;color:var(--text-secondary)}
+.cp-confirm-actions{display:flex;justify-content:flex-end;gap:8px}
+.cp-confirm-actions button{height:36px;padding:0 16px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--border-color);background:transparent;color:var(--text-primary)}
+.cp-confirm-actions button:hover{background:color-mix(in srgb,var(--text-primary) 8%,transparent)}
+.cp-confirm-actions .cp-danger{background:#dc2626;border-color:#dc2626;color:#fff}
+.cp-confirm-actions .cp-danger:hover{background:#b91c1c}
+.cp-confirm-actions button:focus-visible{outline:2px solid var(--primary-color,#3b82f6);outline-offset:2px}
+@keyframes cpFade{from{opacity:0}}@keyframes cpPop{from{opacity:0;transform:scale(.96)}}
+</style>
+<script id="cpamc-logout-confirm">
+(function(){
+  var bypass=false;
+  function isLogout(btn){
+    if(!btn||!btn.closest('.header-actions'))return false;
+    var t=(btn.getAttribute('title')||'')+' '+(btn.getAttribute('aria-label')||'');
+    if(/log\s*out|sign\s*out|登出|退出/i.test(t))return true;
+    var bar=btn.closest('.header-actions');var btns=bar.querySelectorAll(':scope > button');
+    return btns.length>1&&btns[btns.length-1]===btn;
+  }
+  function confirmLogout(btn){
+    if(document.querySelector('.cp-confirm-overlay'))return;
+    var prev=document.activeElement;
+    var o=document.createElement('div');o.className='cp-confirm-overlay';
+    o.innerHTML='<div class="cp-confirm" role="alertdialog" aria-modal="true" aria-labelledby="cp-c-t" aria-describedby="cp-c-d"><h2 id="cp-c-t">Log out?</h2><p id="cp-c-d">You will need your management key to sign back in.</p><div class="cp-confirm-actions"><button type="button" data-a="cancel">Cancel</button><button type="button" class="cp-danger" data-a="ok">Log out</button></div></div>';
+    function close(){document.removeEventListener('keydown',onKey,true);o.remove();if(prev&&prev.focus)prev.focus();}
+    function onKey(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}
+      if(e.key==='Tab'){var b=o.querySelectorAll('button');if(e.shiftKey&&document.activeElement===b[0]){e.preventDefault();b[1].focus();}else if(!e.shiftKey&&document.activeElement===b[1]){e.preventDefault();b[0].focus();}}}
+    o.addEventListener('click',function(e){
+      var a=e.target.closest('[data-a]');
+      if(e.target===o||(a&&a.dataset.a==='cancel')){close();return;}
+      if(a&&a.dataset.a==='ok'){close();bypass=true;try{btn.click();}finally{bypass=false;}}
+    });
+    document.addEventListener('keydown',onKey,true);
+    document.body.appendChild(o);o.querySelector('[data-a="cancel"]').focus();
+  }
+  document.addEventListener('click',function(e){
+    if(bypass)return;
+    var btn=e.target.closest&&e.target.closest('button');
+    if(!isLogout(btn))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    confirmLogout(btn);
+  },true);
+})();
+</script>

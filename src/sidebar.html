@@ -1,0 +1,25 @@
+<style id="cpamc-sidebar">
+/* cpamc-sidebar: polished sidebar (re-apply after panel updates) */
+@media (min-width:769px){:root{--sidebar-panel-width:240px}}
+.sidebar{background:linear-gradient(180deg,color-mix(in srgb,var(--sidebar-bg,var(--bg-primary)) 100%,transparent),color-mix(in srgb,var(--sidebar-bg,var(--bg-primary)) 92%,var(--primary-color)))!important;padding:0 12px 14px!important;border-right:1px solid color-mix(in srgb,var(--border-color) 70%,transparent)!important;display:flex;flex-direction:column}
+.sidebar .sidebar-header{height:64px;min-height:64px;margin:0 -12px 14px;padding:0 18px!important;border-bottom:1px solid color-mix(in srgb,var(--border-color) 70%,transparent)!important}
+.sidebar .sidebar-brand{padding:0!important;gap:11px}
+.sidebar .sidebar-brand-logo{width:32px;height:32px;border-radius:9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--border-color) 80%,transparent),0 4px 14px #0000003d}
+.sidebar .sidebar-brand-title{font-size:15px;letter-spacing:.02em}
+.sidebar .sidebar-brand-text::after{content:"Proxy control";font-size:11px;font-weight:500;color:var(--text-tertiary,#858794);margin-top:2px}
+.sidebar .nav-section{gap:18px!important;overflow-y:auto;overflow-x:hidden;margin-right:-6px;padding-right:6px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text-primary) 18%,transparent) transparent}
+.sidebar .nav-group{gap:2px!important}
+.sidebar .nav-group-label{font-size:10.5px!important;letter-spacing:.1em!important;padding:0 12px 6px!important;color:color-mix(in srgb,var(--text-primary) 38%,transparent)!important}
+.sidebar .nav-item{position:relative;min-height:36px;padding:8px 12px!important;border:0!important;border-radius:10px!important;font-weight:500!important;color:color-mix(in srgb,var(--text-primary) 78%,transparent)!important;transition:background .15s,color .15s!important}
+.sidebar .nav-item:hover{transform:none!important;background:color-mix(in srgb,var(--text-primary) 6%,transparent)!important;color:var(--text-primary)!important}
+.sidebar .nav-item.active{font-weight:600!important;color:var(--text-primary)!important;background:linear-gradient(90deg,color-mix(in srgb,var(--primary-color) 20%,transparent),color-mix(in srgb,var(--primary-color) 6%,transparent))!important}
+.sidebar .nav-item.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--primary-color);box-shadow:0 0 12px var(--primary-color)}
+.sidebar .nav-item.active .nav-icon{color:var(--primary-color)!important}
+.sidebar .nav-item:focus-visible{outline:2px solid var(--primary-color);outline-offset:-2px}
+.sidebar.collapsed{padding:0 8px 14px!important}
+.sidebar.collapsed .sidebar-header{margin:0 -8px 14px;padding:0!important}
+.sidebar.collapsed .sidebar-brand-text::after{content:none}
+.sidebar.collapsed .nav-item{padding:10px!important}
+.sidebar.collapsed .nav-item.active::before{left:0}
+@media (max-width:768px){.sidebar .sidebar-header{height:60px;min-height:60px}}
+</style>

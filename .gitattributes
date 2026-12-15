@@ -1,0 +1,3 @@
+* text=auto eol=lf
+management.html -text linguist-generated=true
+*.png binary

@@ -1,0 +1,9 @@
+<style id="cpamc-custom">
+/* cpamc-custom: solid fixed top bar (re-apply after panel updates) */
+:root{--cp-bar-h:64px}
+.main-header{height:var(--cp-bar-h)!important;left:var(--sidebar-active-width,0px)!important;transition:left .3s}
+.main-header::before{content:"";position:absolute;inset:0;pointer-events:auto;background:color-mix(in srgb,var(--bg-primary) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid color-mix(in srgb,var(--border-color) 70%,transparent);box-shadow:0 6px 24px #00000022}
+.main-header .header-actions{top:50%!important;margin-top:-21px;right:clamp(16px,3vw,40px)!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;padding:2px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.main-content,.main-content-logs{padding-top:calc(var(--cp-bar-h) + 28px)!important}
+@media (max-width:768px){:root{--cp-bar-h:60px}.main-header{left:0!important}.main-header .mobile-sidebar-actions{top:50%!important;margin-top:-23px;background:transparent!important;border-color:transparent!important;box-shadow:none!important}.main-header .header-actions{right:12px!important}.main-content,.main-content-logs{padding-top:calc(var(--cp-bar-h) + 16px)!important}}
+</style>
