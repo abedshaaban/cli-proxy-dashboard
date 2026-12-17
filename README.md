@@ -55,6 +55,28 @@ python3 assemble.py --check
 
 The assembler downloads the pinned upstream release with curl and verifies its SHA-256 digest before applying the changes. Use `--upstream /path/to/original/management.html` for an offline build. The integration depends on this exact release. Porting to another release requires reviewing the bindings in `assemble.py` and `src/panel.js`. Commit the updated `management.html` with source changes.
 
+## Drain helper
+
+[drain/drain.py](drain/drain.py) is an optional companion script that decides which Claude account the proxy uses first. Every run it reads each account's five-hour and seven-day usage and ranks usable accounts earliest-deadline-first. The account whose seven-day window resets soonest is drained first, because its remaining weekly budget is lost at the reset if unused. Accounts with less than 20% of their five-hour budget left rank below healthy ones. Accounts at 95% or more of either window, cooling down or rate limited are parked. The script writes the ranking into each credential's `priority` field, so pair it with `routing.strategy: fill-first`. The dashboard labels accounts as draining first, reserve or parked from these priorities.
+
+The script reads the management key from the macOS Keychain and stores its state in `/opt/homebrew/etc/cliproxyapi-drain/`. Edit `BASE`, `KEYCHAIN`, `STATE` and `AUTH_LOCK` at the top of the script for other setups.
+
+```sh
+security add-generic-password -U -a cliproxy -s cliproxy-management-key -w '<management key>'
+mkdir -p /opt/homebrew/etc/cliproxyapi-drain
+cp drain/drain.py /opt/homebrew/etc/cliproxyapi-drain/
+python3 /opt/homebrew/etc/cliproxyapi-drain/drain.py --dry-run
+```
+
+To run it every minute and whenever a credential file changes, install the launch agent. The template uses `__HOME__` in place of your home directory.
+
+```sh
+sed "s#__HOME__#$HOME#g" drain/com.cliproxyapi.drain.plist > ~/Library/LaunchAgents/com.cliproxyapi.drain.plist
+launchctl load ~/Library/LaunchAgents/com.cliproxyapi.drain.plist
+```
+
+Output goes to `~/Library/Logs/cliproxyapi-drain.log`. After 401 or 403 responses, the script stops calling the proxy until the Keychain key changes, which avoids an IP ban.
+
 ## Test
 
 With Node.js 20 or newer, run the following from the repository root.
